@@ -1,0 +1,29 @@
+{
+    "frame": 250,
+    "video_width": 1920,
+    "video_height": 1080,
+    "labels": [
+        "Front Left",
+        "Front Right",
+        "Back Left",
+        "Back Right"
+    ],
+    "image_points": [
+        [
+            489.0,
+            246.0
+        ],
+        [
+            1345.5,
+            252.0
+        ],
+        [
+            540.0,
+            148.5
+        ],
+        [
+            1297.5,
+            151.5
+        ]
+    ]
+}

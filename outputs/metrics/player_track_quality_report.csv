@@ -1,0 +1,90 @@
+track_id,team,detections,first_frame,last_frame,duration_frames,coverage,average_confidence,position_std_x,position_std_y,quality_status
+1,Team B - Gold,750,0,749,750,1.0,0.8099,0.0501,0.0441,Reliable candidate
+3,Team B - Gold,750,0,749,750,1.0,0.8063,0.0797,0.0393,Reliable candidate
+6,Team A - White,750,0,749,750,1.0,0.7686,0.0651,0.0363,Reliable candidate
+9,Team A - White,750,0,749,750,1.0,0.7822,0.1346,0.0562,Reliable candidate
+14,Team A - White,750,0,749,750,1.0,0.7434,0.0333,0.0339,Reliable candidate
+4,Team A - White,747,0,749,750,0.996,0.7597,0.0784,0.0375,Reliable candidate
+12,Team A - White,743,0,749,750,0.9907,0.741,0.09,0.0345,Reliable candidate
+15,Team B - Gold,741,0,749,750,0.988,0.7638,0.1297,0.064,Reliable candidate
+46,Team A - White,727,23,749,727,1.0,0.7742,0.1284,0.0598,Reliable candidate
+48,Team A - White,727,23,749,727,1.0,0.7725,0.0923,0.0344,Reliable candidate
+49,Team A - White,727,23,749,727,1.0,0.7732,0.1139,0.0437,Reliable candidate
+47,Team B - Gold,718,23,749,727,0.9876,0.7736,0.1201,0.0342,Reliable candidate
+36,Team B - Gold,717,16,749,734,0.9768,0.7737,0.1025,0.0409,Reliable candidate
+16,Team B - Gold,714,0,749,750,0.952,0.7114,0.1051,0.0396,Reliable candidate
+202,Team A - White,636,111,749,639,0.9953,0.764,0.067,0.0321,Reliable candidate
+7,Team B - Gold,625,0,637,638,0.9796,0.7618,0.0214,0.0566,Reliable candidate
+69,Team B - Gold,607,31,637,607,1.0,0.7633,0.0755,0.0494,Reliable candidate
+50,Team A - White,605,23,628,606,0.9983,0.76,0.1495,0.0403,Reliable candidate
+394,Team B - Gold,444,284,749,466,0.9528,0.706,0.1195,0.0302,Reliable candidate
+2,Team B - Gold,440,0,439,440,1.0,0.8097,0.0255,0.0619,Reliable candidate
+11,Team A - White,360,0,359,360,1.0,0.7499,0.0568,0.0314,Reliable candidate
+455,Team A - White,273,365,637,273,1.0,0.7538,0.0712,0.0378,Reliable candidate
+362,Team A - White,225,225,449,225,1.0,0.5389,0.0229,0.0076,Reliable candidate
+102,Team B - Gold,206,55,276,222,0.9279,0.6799,0.0347,0.0261,Reliable candidate
+412,Team B - Gold,181,315,520,206,0.8786,0.6536,0.0121,0.0365,Reliable candidate
+535,Team A - White,174,461,634,174,1.0,0.5588,0.0261,0.0171,Reliable candidate
+236,Team B - Gold,162,135,309,175,0.9257,0.6492,0.0316,0.0319,Reliable candidate
+511,Team B - Gold,153,450,602,153,1.0,0.7656,0.0179,0.0264,Reliable candidate
+19,Team A - White,148,0,160,161,0.9193,0.6444,0.0345,0.0138,Reliable candidate
+747,Team B - Gold,111,639,749,111,1.0,0.7679,0.0251,0.0113,Reliable candidate
+748,Team B - Gold,110,639,749,111,0.991,0.7703,0.0053,0.0239,Reliable candidate
+763,Team B - Gold,109,641,749,109,1.0,0.808,0.021,0.008,Reliable candidate
+5,Team A - White,108,0,137,138,0.7826,0.6672,0.0206,0.0128,Reliable candidate
+764,Team B - Gold,106,641,749,109,0.9725,0.7602,0.0312,0.022,Reliable candidate
+32,Team B - Gold,98,35,411,377,0.2599,0.6712,0.0544,0.0245,Review
+776,Team B - Gold,98,643,749,107,0.9159,0.6882,0.0522,0.01,Review
+800,Team A - White,86,660,746,87,0.9885,0.3527,0.0156,0.0005,Review
+607,Team A - White,70,507,594,88,0.7955,0.4136,0.0123,0.0125,Review
+811,Team B - Gold,61,671,749,79,0.7722,0.6735,0.0097,0.01,Review
+366,Team A - White,51,227,314,88,0.5795,0.3452,0.0061,0.0083,Review
+256,Unknown,46,143,203,61,0.7541,0.3201,0.0169,0.0005,Review
+103,Unknown,43,55,98,44,0.9773,0.461,0.0182,0.0061,Review
+23,Unknown,42,6,51,46,0.913,0.6161,0.014,0.002,Review
+486,Unknown,38,412,638,227,0.1674,0.642,0.0838,0.0218,Review
+167,Unknown,32,87,118,32,1.0,0.3854,0.0001,0.0001,Review
+346,Unknown,31,216,249,34,0.9118,0.376,0.0122,0.0093,Review
+476,Unknown,31,390,420,31,1.0,0.2387,0.0001,0.0004,Review
+705,Unknown,27,602,629,28,0.9643,0.4086,0.016,0.0024,Review
+8,Unknown,25,0,24,25,1.0,0.716,0.003,0.0021,Review
+756,Unknown,15,669,707,39,0.3846,0.3668,0.0165,0.0015,Review
+71,Unknown,13,39,59,21,0.619,0.4007,0.0076,0.0049,Review
+798,Unknown,13,663,678,16,0.8125,0.4384,0.0062,0.0012,Review
+245,Unknown,11,146,160,15,0.7333,0.3038,0.0007,0.0073,Review
+18,Unknown,10,3,22,20,0.5,0.4598,0.019,0.0011,Review
+737,Unknown,10,635,645,11,0.9091,0.5864,0.0133,0.001,Review
+767,Unknown,9,641,649,9,1.0,0.5046,0.0067,0.0005,Review
+10,Unknown,8,0,7,8,1.0,0.6698,0.0074,0.0029,Review
+724,Unknown,7,618,634,17,0.4118,0.5545,0.0123,0.0079,Review
+773,Unknown,7,642,659,18,0.3889,0.5393,0.0209,0.0018,Review
+816,Unknown,5,715,719,5,1.0,0.6687,0.0017,0.001,Review
+815,Unknown,4,674,677,4,1.0,0.3269,0.0017,0.0006,Review
+247,Unknown,3,140,142,3,1.0,0.635,0.0002,0.0004,Review
+542,Unknown,3,466,468,3,1.0,0.3828,0.0015,0.0009,Review
+280,Unknown,2,161,162,2,1.0,0.1795,0.0005,0.0006,Review
+297,Unknown,2,179,180,2,1.0,0.403,0.0015,0.0001,Review
+342,Unknown,2,216,217,2,1.0,0.4562,0.0009,0.001,Review
+423,Unknown,2,333,334,2,1.0,0.4892,0.0004,0.0002,Review
+431,Unknown,2,340,343,4,0.5,0.4311,0.0014,0.0015,Review
+466,Unknown,2,382,391,10,0.2,0.3869,0.0017,0.001,Review
+503,Unknown,2,442,453,12,0.1667,0.4513,0.0035,0.0134,Review
+79,Unknown,1,38,38,1,1.0,0.3485,,,Review
+284,Unknown,1,166,166,1,1.0,0.4595,,,Review
+302,Unknown,1,184,184,1,1.0,0.3896,,,Review
+353,Unknown,1,221,221,1,1.0,0.4161,,,Review
+395,Unknown,1,284,284,1,1.0,0.4151,,,Review
+449,Unknown,1,357,357,1,1.0,0.3811,,,Review
+450,Unknown,1,360,360,1,1.0,0.401,,,Review
+498,Unknown,1,432,432,1,1.0,0.3805,,,Review
+512,Unknown,1,593,593,1,1.0,0.5167,,,Review
+514,Unknown,1,451,451,1,1.0,0.6119,,,Review
+517,Unknown,1,454,454,1,1.0,0.5641,,,Review
+527,Unknown,1,459,459,1,1.0,0.6233,,,Review
+584,Unknown,1,495,495,1,1.0,0.3617,,,Review
+587,Unknown,1,502,502,1,1.0,0.3992,,,Review
+613,Unknown,1,511,511,1,1.0,0.3965,,,Review
+732,Unknown,1,624,624,1,1.0,0.4725,,,Review
+862,Unknown,1,711,711,1,1.0,0.3638,,,Review
+868,Unknown,1,728,728,1,1.0,0.4378,,,Review
+869,Unknown,1,729,729,1,1.0,0.5156,,,Review
