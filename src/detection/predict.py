@@ -4,32 +4,42 @@ from ultralytics import YOLO
 
 ROOT = Path(__file__).resolve().parents[2]
 
+# Improved Soccana-trained model
 MODEL_PATH = (
     ROOT
     / "experiments"
-    / "baseline_yolo26n"
+    / "soccana_yolo26n_640"
     / "weights"
     / "best.pt"
 )
 
+# Soccana test images
 SOURCE = (
     ROOT
     / "data"
-    / "raw"
-    / "football-players-detection"
-    / "valid"
+    / "processed"
+    / "soccana_clean"
     / "images"
+    / "test"
 )
 
+# Prediction output directory
 OUTPUT = ROOT / "outputs" / "predictions"
 
 
 def main():
-    print("Loading trained Football Intelligence AI model...")
+    # Check model availability
+    if not MODEL_PATH.exists():
+        raise FileNotFoundError(f"Model not found: {MODEL_PATH}")
 
+    # Check test dataset availability
+    if not SOURCE.exists():
+        raise FileNotFoundError(f"Test images not found: {SOURCE}")
+
+    print("Loading improved Soccana YOLO26n model...")
     model = YOLO(str(MODEL_PATH))
 
-    print("Generating predictions at 640x640 resolution...")
+    print("Running predictions on Soccana test images...")
 
     model.predict(
         source=str(SOURCE),
@@ -38,16 +48,17 @@ def main():
         save=True,
         save_txt=True,
         save_conf=True,
-        show_labels=False,
-        show_conf=False,
+        show_labels=True,
+        show_conf=True,
         line_width=2,
         project=str(OUTPUT),
-        name="predictions_640",
+        name="soccana_test_predictions_640",
         exist_ok=True
     )
 
-    print("\nPredictions generated successfully!")
-    print("Check:", OUTPUT / "predictions_640")
+    print("\nPredictions completed successfully!")
+    print("Results saved at:")
+    print(OUTPUT / "soccana_test_predictions_640")
 
 
 if __name__ == "__main__":

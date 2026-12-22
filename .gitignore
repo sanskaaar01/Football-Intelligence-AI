@@ -1,40 +1,45 @@
-@"
-# Python environments
+﻿# Python environments
 venv/
 .venv/
 __pycache__/
 *.py[cod]
 
-# Datasets
+# Datasets and raw videos
 data/raw/
 data/processed/
 data/labels/
-data/**/*.cache
+*.mp4
+*.avi
+*.mov
+*.webm
 
-# Model weights and checkpoints
+# Model weights
 *.pt
 *.pth
 *.onnx
 
-# Training outputs and temporary runs
+# Training runs
 runs/
 experiments/
 
 # Generated predictions
 outputs/predictions/
 
-# Logs and temporary files
+# Large tracking videos
+outputs/tracking/**/*.mp4
+outputs/tracking/**/*.avi
+
+# Python logs and temporary files
 *.log
 *.tmp
-
-# IDE and operating system
-.vscode/
-.idea/
-.DS_Store
-Thumbs.db
 
 # Secrets
 .env
 .env.*
 !.env.example
-"@ | Set-Content .gitignore
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

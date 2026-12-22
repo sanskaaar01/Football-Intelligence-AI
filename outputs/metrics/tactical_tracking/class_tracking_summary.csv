@@ -1,0 +1,4 @@
+class_name,detections,unique_tracks,average_confidence
+Ball,158,19,0.404
+Player,17024,89,0.741
+Referee,1520,53,0.621

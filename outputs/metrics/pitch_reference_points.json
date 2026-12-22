@@ -1,0 +1,24 @@
+{
+    "image": "C:\\Users\\bhosl\\OneDrive\\Desktop\\Football-Intelligence-AI\\outputs\\plots\\pitch_calibration_frame.jpg",
+    "image_width": 1280,
+    "image_height": 720,
+    "points_pixel": [
+        [
+            375,
+            425
+        ],
+        [
+            917,
+            458
+        ],
+        [
+            79,
+            325
+        ],
+        [
+            727,
+            347
+        ]
+    ],
+    "note": "Point order must be confirmed before homography calibration."
+}
