@@ -1,0 +1,81 @@
+{
+    "frame": 250,
+    "video_width": 1920,
+    "video_height": 1080,
+    "pitch_width_metres": 68,
+    "pitch_length_metres": 105,
+    "coordinate_convention": {
+        "x": "Across pitch width, 0 to 68 metres",
+        "y": "Along pitch length, visible goal end is 0 metres"
+    },
+    "landmark_names": [
+        "LEFTMOST circle point",
+        "RIGHTMOST circle point",
+        "TOPMOST circle point",
+        "BOTTOMMOST circle point",
+        "CENTRE SPOT / halfway-line intersection"
+    ],
+    "image_points": [
+        [
+            754.5,
+            639.0
+        ],
+        [
+            936.0,
+            484.5
+        ],
+        [
+            1594.5,
+            574.5
+        ],
+        [
+            1254.0,
+            504.0
+        ],
+        [
+            183.0,
+            420.0
+        ]
+    ],
+    "pitch_points": [
+        [
+            24.850000381469727,
+            52.5
+        ],
+        [
+            43.150001525878906,
+            52.5
+        ],
+        [
+            34.0,
+            43.349998474121094
+        ],
+        [
+            34.0,
+            61.650001525878906
+        ],
+        [
+            34.0,
+            52.5
+        ]
+    ],
+    "homography": [
+        [
+            0.012197961308464005,
+            -0.08775484839759393,
+            30.636584460784615
+        ],
+        [
+            0.02169936474129516,
+            -0.15729811795558843,
+            55.34403654626362
+        ],
+        [
+            0.00038959125163753547,
+            -0.0028390000411338853,
+            1.0
+        ]
+    ],
+    "mean_reprojection_error_metres": 3.7339940071105957,
+    "max_reprojection_error_metres": 6.975132942199707
+}
