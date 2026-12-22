@@ -1,0 +1,2 @@
+experiment,dataset,epochs,image_size,batch_size,precision,recall,mAP50,mAP50_95
+soccana_yolo26n_640,Soccana Clean,50,640,2,0.8653780223470009,0.7579668575249029,0.8025960129918014,0.48491082966805316

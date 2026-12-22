@@ -1,0 +1,26 @@
+
+experiment:
+  name: soccana_yolo26n_640
+  description: YOLO26n trained on curated Soccana football dataset
+
+model:
+  weights: yolo26n.pt
+  image_size: 640
+
+training:
+  epochs: 50
+  batch_size: 2
+  device: 0
+  workers: 0
+  seed: 42
+  patience: 15
+  optimizer: auto
+
+dataset:
+  config: data/processed/soccana_clean/data.yaml
+
+output:
+  project: experiments
+  name: soccana_yolo26n_640
+  save_period: 5
+git status

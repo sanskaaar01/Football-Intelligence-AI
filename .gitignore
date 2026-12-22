@@ -1,0 +1,40 @@
+@"
+# Python environments
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Datasets
+data/raw/
+data/processed/
+data/labels/
+data/**/*.cache
+
+# Model weights and checkpoints
+*.pt
+*.pth
+*.onnx
+
+# Training outputs and temporary runs
+runs/
+experiments/
+
+# Generated predictions
+outputs/predictions/
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Secrets
+.env
+.env.*
+!.env.example
+"@ | Set-Content .gitignore

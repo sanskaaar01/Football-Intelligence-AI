@@ -1,0 +1,27 @@
+
+# Football Intelligence AI - Baseline Experiment
+
+experiment:
+  name: football_yolo26n_baseline
+  description: First pretrained YOLO26n football detection baseline
+
+model:
+  weights: yolo26n.pt
+  image_size: 512
+
+training:
+  epochs: 50
+  batch_size: 4
+  device: 0
+  workers: 2
+  seed: 42
+  patience: 15
+  optimizer: auto
+
+dataset:
+  config: data/raw/football-players-detection/data.yaml
+
+output:
+  project: experiments
+  name: baseline_yolo26n
+  save_period: 5
