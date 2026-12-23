@@ -2,6 +2,7 @@
 import re
 import cv2
 import pandas as pd
+import torch
 from ultralytics import YOLO
 from yt_dlp import YoutubeDL
 
@@ -13,21 +14,27 @@ OUTPUT_DIR = ROOT / "outputs/matches"
 
 
 def download_video(url, progress=None):
-    if not re.match(r"^https?://(www\.)?(youtube\.com|youtu\.be)/", url.strip()):
+    url = url.strip()
+
+    if not re.match(r"^https?://(www\.)?(youtube\.com|youtu\.be)/", url):
         raise ValueError("Please provide a valid YouTube video URL.")
 
     INPUT_DIR.mkdir(parents=True, exist_ok=True)
 
     options = {
-        "format": "bv*[ext=mp4]+ba[ext=m4a]/b[ext=mp4]/b",
+        "format": "bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]/best",
+        "format_sort": ["res:720", "ext:mp4:m4a"],
         "merge_output_format": "mp4",
         "outtmpl": str(INPUT_DIR / "%(id)s.%(ext)s"),
         "noplaylist": True,
         "quiet": True,
-        "no_warnings": True,
+        "no_warnings": False,
         "restrictfilenames": True,
+        "remote_components": {"ejs:github"},
         "match_filter": lambda info, *, incomplete:
-            "Video exceeds 90 minutes" if info.get("duration", 0) > 5400 else None,
+            "Video exceeds 90 minutes"
+            if info.get("duration") and info["duration"] > 5400
+            else None,
     }
 
     if progress:
@@ -35,23 +42,40 @@ def download_video(url, progress=None):
             if data["status"] == "downloading":
                 total = data.get("total_bytes") or data.get("total_bytes_estimate")
                 if total:
-                    progress(
-                        min(100, int(data.get("downloaded_bytes", 0) / total * 100))
-                    )
+                    progress(min(
+                        100,
+                        int(data.get("downloaded_bytes", 0) / total * 100)
+                    ))
+
         options["progress_hooks"] = [hook]
 
-    with YoutubeDL(options) as ydl:
-        info = ydl.extract_info(url, download=True)
-        video_id = info["id"]
-        title = info.get("title", video_id)
+    try:
+        with YoutubeDL(options) as ydl:
+            info = ydl.extract_info(url, download=True)
+            video_id = info["id"]
+            title = info.get("title", video_id)
 
-    candidates = list(INPUT_DIR.glob(f"{video_id}.*"))
-    candidates = [p for p in candidates if p.suffix.lower() in [".mp4", ".mkv", ".webm"]]
+    except Exception as exc:
+        raise RuntimeError(
+            f"Video download failed: {exc}. "
+            "Check video availability, permissions and YouTube access."
+        ) from exc
+
+    candidates = [
+        p for p in INPUT_DIR.glob(f"{video_id}.*")
+        if p.suffix.lower() in [".mp4", ".mkv", ".webm"]
+        and p.is_file()
+    ]
 
     if not candidates:
         raise FileNotFoundError("Downloaded video file was not found.")
 
-    return candidates[0], title
+    video_path = max(candidates, key=lambda p: p.stat().st_size)
+
+    if video_path.stat().st_size == 0:
+        raise ValueError("Downloaded video is empty.")
+
+    return video_path, title
 
 
 def process_video(video_path, title, progress=None):
@@ -61,6 +85,7 @@ def process_video(video_path, title, progress=None):
         raise FileNotFoundError(f"Trained model not found: {MODEL_PATH}")
 
     cap = cv2.VideoCapture(str(video_path))
+
     if not cap.isOpened():
         raise ValueError("Could not open downloaded video.")
 
@@ -103,7 +128,7 @@ def process_video(video_path, title, progress=None):
             tracker="bytetrack.yaml",
             imgsz=960,
             conf=0.15,
-            device=0 if __import__("torch").cuda.is_available() else "cpu",
+            device=0 if torch.cuda.is_available() else "cpu",
             verbose=False
         )
 
@@ -142,7 +167,7 @@ def process_video(video_path, title, progress=None):
                     })
 
             if progress and processed % 10 == 0:
-                progress(processed / total_frames)
+                progress(min(1.0, processed / total_frames))
 
     finally:
         writer.release()
@@ -151,6 +176,7 @@ def process_video(video_path, title, progress=None):
     df.to_csv(csv_out, index=False)
 
     summary = {}
+
     if not df.empty:
         summary = df.groupby("class_name").agg(
             detections=("track_id", "count"),

@@ -1,0 +1,10 @@
+@"
+streamlit
+ultralytics
+opencv-python-headless
+pandas
+numpy
+plotly
+PyYAML
+yt-dlp
+"@ | Set-Content requirements.txt
