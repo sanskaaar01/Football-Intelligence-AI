@@ -1,9 +1,6 @@
 ﻿from pathlib import Path
 import re
-import cv2
 import pandas as pd
-import torch
-from ultralytics import YOLO
 from yt_dlp import YoutubeDL
 
 
@@ -79,6 +76,11 @@ def download_video(url, progress=None):
 
 
 def process_video(video_path, title, progress=None):
+    # Load heavy ML/video dependencies only when processing starts.
+    import cv2
+    import torch
+    from ultralytics import YOLO
+
     video_path = Path(video_path)
 
     if not MODEL_PATH.exists():
